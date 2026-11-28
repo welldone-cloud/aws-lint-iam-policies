@@ -13,6 +13,7 @@
                 "appsync:Get*",
                 "aps:Describe*",
                 "aps:List*",
+                "arc-region-switch:Get*",
                 "aws-marketplace:Get*",
                 "aws-marketplace:List*",
                 "backup:Get*",

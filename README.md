@@ -113,6 +113,7 @@ The following IAM policy types are analyzed:
 * API Gateway REST API policies
 * App Mesh mesh policies
 * AppSync GraphQL API policies
+* ARC region switch plan policies
 * Backup vault policies
 * Bedrock custom model policies
 * Bedrock guardrail policies
