@@ -8,9 +8,9 @@ import pandas
 import pathlib
 import plotly.express
 import re
-import shutil
 import string
 import sys
+import time
 import threading
 import urllib.parse
 
@@ -91,7 +91,6 @@ class ResultCollector:
     def __init__(self, account_id, principal, scope, exclude_finding_issue_codes, include_finding_issue_codes):
         self._exclude_finding_issue_codes = exclude_finding_issue_codes
         self._include_finding_issue_codes = include_finding_issue_codes
-        self._run_timestamp = datetime.datetime.now(datetime.timezone.utc).strftime(TIMESTAMP_FORMAT)
         self._json_policies = {}
         self._write_policy_file_lock = threading.Lock()
 
@@ -102,11 +101,17 @@ class ResultCollector:
         except FileExistsError:
             pass
 
-        # Create the policies directory
-        self._policies_directory = os.path.join(
-            self._results_directory, POLICIES_DIRECTORY_NAME.format(self._run_timestamp)
-        )
-        os.mkdir(self._policies_directory)
+        # Set forth a unique run timestamp and create the policies directory
+        while True:
+            self._run_timestamp = datetime.datetime.now(datetime.timezone.utc).strftime(TIMESTAMP_FORMAT)
+            self._policies_directory = os.path.join(
+                self._results_directory, POLICIES_DIRECTORY_NAME.format(self._run_timestamp)
+            )
+            try:
+                os.mkdir(self._policies_directory)
+                break
+            except FileExistsError:
+                time.sleep(0.1)
 
         # Prepare the result collection JSON structure
         self._result_collection = {

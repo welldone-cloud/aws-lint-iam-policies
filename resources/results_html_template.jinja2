@@ -197,9 +197,9 @@
 			{% for finding_issue_code in unique_finding_issue_codes %}
 				<p>
 					{{ finding_issue_code }}<br />
-					<a href="javascript:toggleVisibility('{{ (('results_by_finding_issue_code_' ~ finding_issue_code) | tojson)[1:-1] }}')">Show</a>
+					<a href="javascript:toggleVisibility('results_by_finding_issue_code_group_{{ loop.index }}')">Show</a>
 				</p>
-				<div id="results_by_finding_issue_code_{{ finding_issue_code }}" class="hidden">
+				<div id="results_by_finding_issue_code_group_{{ loop.index }}" class="hidden">
 					{% for result in results %}
 						{% if finding_issue_code == result["finding_issue_code"] %}
 							<table>
@@ -254,8 +254,8 @@
 								<tr>
 									<td class="fixedwidth">policy</td>
 									<td class="wrapped">
-										<a href="javascript:toggleVisibility('results_by_finding_issue_code_{{ loop.index }}')">Show</a>
-										<div id="results_by_finding_issue_code_{{ loop.index }}" class="hidden">
+										<a href="javascript:toggleVisibility('results_by_finding_issue_code_policy_{{ loop.index }}')">Show</a>
+										<div id="results_by_finding_issue_code_policy_{{ loop.index }}" class="hidden">
 											<pre>{{ json_policies[result["policy_file_name"]] | safe }}</pre>
 										</div>
 									</td>
@@ -276,9 +276,9 @@
 			{% for account_id in unique_account_ids %}
 				<p>
 					{{ account_id }}<br />
-					<a href="javascript:toggleVisibility('{{ (('results_by_account_id_' ~ account_id) | tojson)[1:-1] }}')">Show</a>
+					<a href="javascript:toggleVisibility('results_by_account_id_group_{{ loop.index }}')">Show</a>
 				</p>
-				<div id="results_by_account_id_{{ account_id }}" class="hidden">
+				<div id="results_by_account_id_group_{{ loop.index }}" class="hidden">
 					{% for result in results %}
 						{% if account_id == result["account_id"] %}
 							<table>
@@ -333,8 +333,8 @@
 								<tr>
 									<td class="fixedwidth">policy</td>
 									<td class="wrapped">
-										<a href="javascript:toggleVisibility('results_by_account_id_{{ loop.index }}')">Show</a>
-										<div id="results_by_account_id_{{ loop.index }}" class="hidden">
+										<a href="javascript:toggleVisibility('results_by_account_id_policy_{{ loop.index }}')">Show</a>
+										<div id="results_by_account_id_policy_{{ loop.index }}" class="hidden">
 											<pre>{{ json_policies[result["policy_file_name"]] | safe }}</pre>
 										</div>
 									</td>

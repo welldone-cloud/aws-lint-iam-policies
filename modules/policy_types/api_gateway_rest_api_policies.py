@@ -1,3 +1,5 @@
+import json
+
 RUN_IN_REGION = "ALL"
 
 SOURCE_SERVICE = "apigateway"
@@ -11,10 +13,10 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     for apis_page in apis_paginator.paginate():
         for api in apis_page["items"]:
             # Skip APIs that don't have a resource-based policy set
-            if "policy" not in api:
+            if not api.get("policy"):
                 continue
 
-            policy_document = api["policy"].replace('\\"', '"').replace("\\/", "/")
+            policy_document = json.loads('"{}"'.format(api["policy"]))
 
             policy_analysis_function(
                 account_id=account_id,

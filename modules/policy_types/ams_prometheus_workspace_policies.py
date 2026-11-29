@@ -25,7 +25,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                 region=region,
                 source_service=SOURCE_SERVICE,
                 resource_type="AWS::APS::Workspace",
-                resource_name=workspace["alias"],
+                resource_name=workspace.get("alias", workspace["workspaceId"]),
                 resource_arn=workspace["arn"],
                 policy_document=describe_resource_policy_response["policyDocument"],
                 access_analyzer_type="RESOURCE_POLICY",

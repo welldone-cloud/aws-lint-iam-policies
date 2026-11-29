@@ -24,7 +24,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                 region=region,
                 source_service=SOURCE_SERVICE,
                 resource_type="AWS::S3Files::FileSystem",
-                resource_name=file_system["name"],
+                resource_name=file_system.get("name") or file_system["fileSystemId"],
                 resource_arn=file_system["fileSystemArn"],
                 policy_document=get_file_system_policy_response["policy"],
                 access_analyzer_type="RESOURCE_POLICY",
