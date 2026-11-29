@@ -168,8 +168,13 @@ class OrganizationAnalyzer:
                     account_session = self._boto_session
                 else:
                     try:
+                        # IAM roles may already start with a slash if they use a path
                         assume_role_response = sts_client.assume_role(
-                            RoleArn="arn:aws:iam::{}:role/{}".format(account_id, self._member_accounts_role),
+                            RoleArn="arn:aws:iam::{}:role{}{}".format(
+                                account_id,
+                                "" if self._member_accounts_role.startswith("/") else "/",
+                                self._member_accounts_role,
+                            ),
                             RoleSessionName=self._boto_config.user_agent_appid,
                             PolicyArns=[{"arn": AWS_IAM_POLICY_ARN_READ_ONLY_ACCESS}],
                             Policy=inline_session_policy,

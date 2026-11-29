@@ -33,7 +33,7 @@ PATTERN_AWS_ORGANIZATIONAL_UNIT = re.compile(r"^ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}
 
 PATTERN_AWS_REGION = re.compile(r"^([a-z]+-){2,}\d+$")
 
-PATTERN_AWS_ROLE_NAME = re.compile(r"^[\w+=,.@-]{1,64}$")
+PATTERN_AWS_ROLE_NAME = re.compile(r"^(?:/?[\w+=,.@_-]+/)*[\w+=,.@-]{1,64}$")
 
 PATTERN_FINDING_ISSUE_CODE = re.compile(r"^[A-Z0-9_]+$")
 
