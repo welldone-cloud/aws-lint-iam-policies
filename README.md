@@ -113,6 +113,7 @@ The following IAM policy types are analyzed:
 * API Gateway REST API policies
 * App Mesh mesh policies
 * AppSync GraphQL API policies
+* ARC cluster policies
 * ARC region switch plan policies
 * Backup vault policies
 * Bedrock custom model policies
@@ -204,7 +205,6 @@ The following IAM policy types are analyzed:
 * Rekognition custom labels project policies
 * Resource Explorer view policies
 * Resource Groups group policies
-* Route53 Application Recovery Controller cluster policies
 * Route53 Profiles profile policies
 * Route53 Resolver firewall rule group policies
 * Route53 Resolver resolver rule policies
