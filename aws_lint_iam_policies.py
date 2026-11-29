@@ -398,6 +398,7 @@ if __name__ == "__main__":
             organization_analyzer = OrganizationAnalyzer(
                 describe_organization_response,
                 args.member_accounts_role,
+                AWS_DEFAULT_REGION,
                 boto_session,
                 BOTO_CONFIG,
                 result_collector,

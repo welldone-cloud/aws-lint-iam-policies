@@ -70,6 +70,7 @@ class OrganizationAnalyzer:
         self,
         organization_description,
         member_accounts_role,
+        aws_default_region,
         boto_session,
         boto_config,
         result_collector,
@@ -86,6 +87,7 @@ class OrganizationAnalyzer:
         self._organization_id = organization_description["Organization"]["Id"]
         self._management_account_id = organization_description["Organization"]["MasterAccountId"]
         self._member_accounts_role = member_accounts_role
+        self._aws_default_region = aws_default_region
         self._boto_session = boto_session
         self._boto_config = boto_config
         self._result_collector = result_collector
@@ -135,9 +137,13 @@ class OrganizationAnalyzer:
             )
             return
 
+        # The management account session may use an opt-in region that is not enabled in a member account. For
+        # sts:AssumeRole to succeed, the account that holds the target role must have the region enabled. Thus use
+        # the default region here.
+        sts_client = self._boto_session.client("sts", config=self._boto_config, region_name=self._aws_default_region)
+
         # Iterate all accounts of the Organization
         organizations_client = self._boto_session.client("organizations", config=self._boto_config)
-        sts_client = self._boto_session.client("sts", config=self._boto_config)
         accounts_paginator = organizations_client.get_paginator("list_accounts")
         for accounts_page in accounts_paginator.paginate():
             for account in accounts_page["Accounts"]:
@@ -202,11 +208,14 @@ class OrganizationAnalyzer:
                             )
                         )
                         continue
+
+                    # The management account session may use an opt-in region that is not enabled in a member account. Thus use
+                    # the default region here for the account session.
                     account_session = boto3.Session(
                         aws_access_key_id=assume_role_response["Credentials"]["AccessKeyId"],
                         aws_secret_access_key=assume_role_response["Credentials"]["SecretAccessKey"],
                         aws_session_token=assume_role_response["Credentials"]["SessionToken"],
-                        region_name=self._boto_session.region_name,
+                        region_name=self._aws_default_region,
                     )
 
                 # Run account analysis
