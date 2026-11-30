@@ -1,6 +1,6 @@
-awscrt ~= 0.37.0
-boto3 ~= 1.43.111
+awscrt ~= 0.38.2
+boto3 ~= 1.44.15
 jinja2 ~= 3.1.6
-packaging ~= 26.3
-pandas ~= 3.0.6
-plotly ~= 7.1.0
+packaging ~= 26.4
+pandas ~= 3.1.1
+plotly ~= 7.2.0
