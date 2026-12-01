@@ -139,6 +139,7 @@ The following IAM policy types are analyzed:
 * DataZone domain policies
 * DynamoDB stream policies
 * DynamoDB table policies
+* EBS volume policies
 * EC2 capacity reservation policies
 * EC2 CoIP pool policies
 * EC2 dedicated host policies
