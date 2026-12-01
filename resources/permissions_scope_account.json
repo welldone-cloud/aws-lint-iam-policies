@@ -115,6 +115,7 @@
                 "securityhub:Describe*",
                 "securityhub:List*",
                 "servicecatalog:Get*",
+                "servicediscovery:Get*",
                 "ses:Get*",
                 "ses:List*",
                 "signin:Get*",
