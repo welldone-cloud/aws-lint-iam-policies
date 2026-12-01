@@ -141,7 +141,7 @@ class PolicyAnalyzer:
                                     results["TRUSTED_WILDCARD_PRINCIPAL"].add("*")
 
                             # Handle account numbers
-                            elif key == "AWS" and AWS_ACCOUNT_ID_PATTERN.match(value):
+                            elif key == "AWS" and AWS_ACCOUNT_ID_PATTERN.fullmatch(value):
                                 if value != account_id and value not in trusted_accounts:
                                     if statement_has_conditions:
                                         results["TRUSTED_OUTSIDE_PRINCIPAL_WITH_CONDITIONS"].add(value)
@@ -149,7 +149,7 @@ class PolicyAnalyzer:
                                         results["TRUSTED_OUTSIDE_PRINCIPAL"].add(value)
 
                             # Handle principal ARNs
-                            elif key == "AWS" and AWS_IAM_STS_ARN_PATTERN.match(value):
+                            elif key == "AWS" and AWS_IAM_STS_ARN_PATTERN.fullmatch(value):
                                 account_id_in_arn = value.split(":")[4]
                                 if account_id_in_arn != account_id and account_id_in_arn not in trusted_accounts:
                                     if statement_has_conditions:

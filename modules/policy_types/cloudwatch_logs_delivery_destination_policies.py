@@ -17,7 +17,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
             )
 
             # Skip if there is no delivery destination policy set
-            if "deliveryDestinationPolicy" not in get_delivery_destination_policy_response["policy"]:
+            if not get_delivery_destination_policy_response.get("policy", {}).get("deliveryDestinationPolicy"):
                 continue
 
             policy_analysis_function(

@@ -22,7 +22,10 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         organizations_client.exceptions.AccessDeniedException,
         organizations_client.exceptions.AWSOrganizationsNotInUseException,
     ):
-        # Account is either not a management account or does not have Organizations enabled
+        # Account is either not a management account or does not have Organizations enabled. The detailed error
+        # message behind the AccessDenied exception is unfortunately exactly the same when it's not a management
+        # account and when the calling principal lacks identity-based permissions. Thus no further distinction
+        # is possible here.
         return
 
     # Iterate SCPs

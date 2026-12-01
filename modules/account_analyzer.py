@@ -45,9 +45,9 @@ class AccountAnalyzer:
 
     def _get_ram_resource_types_used_in_region(self, region, ram_resource_types_per_region):
         ram_resource_types_per_region[region] = set()
-        ram_client = self._boto_session.client("ram", config=self._boto_config, region_name=region)
-        resources_paginator = ram_client.get_paginator("list_resources")
         try:
+            ram_client = self._boto_session.client("ram", config=self._boto_config, region_name=region)
+            resources_paginator = ram_client.get_paginator("list_resources")
             for resource_page in resources_paginator.paginate(resourceOwner="SELF"):
                 for resource in resource_page["resources"]:
                     ram_resource_types_per_region[region].add(resource["type"])

@@ -55,7 +55,7 @@ def parse_scope(val):
 
 
 def parse_member_accounts_role(val):
-    if not PATTERN_AWS_ROLE_NAME.match(val):
+    if not PATTERN_AWS_ROLE_NAME.fullmatch(val):
         raise argparse.ArgumentTypeError("Invalid IAM role name: {}".format(val))
     return val
 
@@ -70,35 +70,35 @@ def parse_policy_types(val):
 
 def parse_regions(val):
     for region in val.split(","):
-        if not PATTERN_AWS_REGION.match(region):
+        if not PATTERN_AWS_REGION.fullmatch(region):
             raise argparse.ArgumentTypeError("Invalid region format: {}".format(region))
     return val.split(",")
 
 
 def parse_organizations_accounts(val):
     for account in val.split(","):
-        if not PATTERN_AWS_ACCOUNT_ID.match(account):
+        if not PATTERN_AWS_ACCOUNT_ID.fullmatch(account):
             raise argparse.ArgumentTypeError("Invalid account ID format: {}".format(account))
     return val.split(",")
 
 
 def parse_trusted_accounts(val):
     for account in val.split(","):
-        if account != "SAMEORG" and not PATTERN_AWS_ACCOUNT_ID.match(account):
+        if account != "SAMEORG" and not PATTERN_AWS_ACCOUNT_ID.fullmatch(account):
             raise argparse.ArgumentTypeError("Invalid account ID format: {}".format(account))
     return val.split(",")
 
 
 def parse_ous(val):
     for ou in val.split(","):
-        if not PATTERN_AWS_ORGANIZATIONAL_UNIT.match(ou):
+        if not PATTERN_AWS_ORGANIZATIONAL_UNIT.fullmatch(ou):
             raise argparse.ArgumentTypeError("Invalid OU ID format: {}".format(ou))
     return val.split(",")
 
 
 def parse_issue_codes(val):
     for issue_code in val.split(","):
-        if not PATTERN_FINDING_ISSUE_CODE.match(issue_code):
+        if not PATTERN_FINDING_ISSUE_CODE.fullmatch(issue_code):
             raise argparse.ArgumentTypeError("Invalid issue code format: {}".format(issue_code))
     return val.split(",")
 
