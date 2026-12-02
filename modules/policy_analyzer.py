@@ -48,38 +48,48 @@ AWS_ACCOUNT_ID_PATTERN = re.compile(r"^\d{12}$")
 
 AWS_IAM_STS_ARN_PATTERN = re.compile(r"^arn:aws:(iam|sts)::\d{12,}:[^\s]*$")
 
-PUBLIC_ACCESS_CHECKS_DETAILS = [
+CUSTOM_POLICY_CHECK_DETAILS = [
     {
+        "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "PUBLIC_ACCESS",
+        "description": "",  # Set by Access Analyzer's check_no_public_access API response
         "finding_link": "https://docs.aws.amazon.com/access-analyzer/latest/APIReference/API_CheckNoPublicAccess.html",
     },
-]
-
-CUSTOM_POLICY_CHECKS_DETAILS = [
     {
+        "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_IDENTITY_PROVIDER",
         "description": "The policy trusts identity providers to verify caller identities. A review is recommended to determine whether this is the desired setup. Trusted identity providers: {}",
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
     {
+        "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_OUTSIDE_PRINCIPAL",
         "description": "The policy trusts principals outside the analyzed AWS account. A review is recommended to determine whether this is the desired setup. Trusted principals: {}",
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
+        "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_OUTSIDE_PRINCIPAL_WITH_CONDITIONS",
         "description": "The policy trusts principals outside the analyzed AWS account, restricted by conditions. A review is recommended to determine whether this is the desired setup. Trusted principals: {}",
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
+        "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_WILDCARD_PRINCIPAL",
         "description": "The policy trusts the wildcard principal ('*'). A review is recommended to determine whether this is the desired setup.",
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
+        "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_WILDCARD_PRINCIPAL_WITH_CONDITIONS",
         "description": "The policy trusts the wildcard principal ('*'), restricted by conditions. A review is recommended to determine whether this is the desired setup.",
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
+    },
+    {
+        "finding_type": "WARNING",
+        "finding_issue_code": "TRUSTED_CANONICAL_USER_ID",
+        "description": "The policy trusts a canonical user ID. Consider migrating to regular AWS IAM ARN specifiers instead.",
+        "finding_link": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html",
     },
 ]
 
@@ -88,7 +98,7 @@ class PolicyAnalyzer:
 
     @staticmethod
     def _get_custom_policy_check_results(policy, account_id, trusted_accounts):
-        results = {check["finding_issue_code"]: set() for check in CUSTOM_POLICY_CHECKS_DETAILS}
+        results = {check["finding_issue_code"]: set() for check in CUSTOM_POLICY_CHECK_DETAILS}
         policy = json.loads(policy)
 
         # Make sure the "Statement" block is represented as a list, even if it only consists of a single item
@@ -157,6 +167,10 @@ class PolicyAnalyzer:
                                     else:
                                         results["TRUSTED_OUTSIDE_PRINCIPAL"].add(value)
 
+                            # Handle CanonicalUser principals
+                            elif key == "CanonicalUser":
+                                results["TRUSTED_CANONICAL_USER_ID"].add(value)
+
                             # Handle identity providers
                             elif key == "Federated":
                                 results["TRUSTED_IDENTITY_PROVIDER"].add(value)
@@ -164,7 +178,7 @@ class PolicyAnalyzer:
 
     @staticmethod
     def _get_details_for_finding_issue_code(finding_issue_code):
-        for details in PUBLIC_ACCESS_CHECKS_DETAILS + CUSTOM_POLICY_CHECKS_DETAILS:
+        for details in CUSTOM_POLICY_CHECK_DETAILS:
             if details["finding_issue_code"] == finding_issue_code:
                 return details
         raise KeyError(finding_issue_code)
@@ -272,7 +286,7 @@ class PolicyAnalyzer:
                     self._result_collector.submit_result(
                         {
                             **result_descriptor,
-                            "finding_type": "SECURITY_WARNING",
+                            "finding_type": finding_details["finding_type"],
                             "finding_issue_code": finding_details["finding_issue_code"],
                             "finding_description": check_no_public_access_response["message"],
                             "finding_link": finding_details["finding_link"],
@@ -293,7 +307,7 @@ class PolicyAnalyzer:
                 self._result_collector.submit_result(
                     {
                         **result_descriptor,
-                        "finding_type": "SECURITY_WARNING",
+                        "finding_type": finding_details["finding_type"],
                         "finding_issue_code": finding_issue_code,
                         "finding_description": finding_details["description"].format(sorted(principals)),
                         "finding_link": finding_details["finding_link"],
