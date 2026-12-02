@@ -33,6 +33,7 @@
                 "bedrock:Get*",
                 "bedrock:List*",
                 "billing:Get*",
+                "cloudfront:Get*",
                 "cloudhsm:Get*",
                 "cloudtrail:Get*",
                 "cloudtrail:List*",
