@@ -120,6 +120,7 @@ The following IAM policy types are analyzed:
 * Bedrock guardrail policies
 * Bedrock guardrail profile policies
 * Bedrock knowledge base policies
+* BCM dashboard policies
 * Billing view policies
 * CloudFront VPC origin policies
 * Cloud Map namespace policies

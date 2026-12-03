@@ -20,6 +20,7 @@
                 "backup:List*",
                 "bedrock:Get*",
                 "bedrock:List*",
+                "bcm-dashboards:Get*",
                 "billing:Get*",
                 "cloudfront:Get*",
                 "cloudhsm:Get*",
