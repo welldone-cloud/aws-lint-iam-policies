@@ -43,6 +43,8 @@
                 "ecr-public:Get*",
                 "elasticfilesystem:Describe*",
                 "elasticloadbalancing:Get*",
+                "entityresolution:Get*",
+                "entityresolution:List*",
                 "es:Describe*",
                 "es:List*",
                 "events:List*",

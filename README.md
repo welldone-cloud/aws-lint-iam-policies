@@ -161,6 +161,9 @@ The following IAM policy types are analyzed:
 * End User Messaging phone number policies
 * End User Messaging pool policies
 * End User Messaging sender ID policies
+* Entity Resolution id mapping workflow policies
+* Entity Resolution id namespace policies
+* Entity Resolution matching workflow policies
 * EventBridge event bus policies
 * EventBridge schema registry policies
 * FSx volume policies
