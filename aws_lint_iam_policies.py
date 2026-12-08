@@ -271,7 +271,7 @@ if __name__ == "__main__":
         boto_session = boto3.Session(profile_name=args.profile)
         if not boto_session.region_name:
             boto_session = boto3.Session(profile_name=args.profile, region_name=AWS_DEFAULT_REGION)
-    except botocore.exceptions.ProfileNotFound as ex:
+    except botocore.exceptions.BotoCoreError as ex:
         print("Error: {}".format(ex))
         sys.exit(1)
 
@@ -279,23 +279,8 @@ if __name__ == "__main__":
     try:
         sts_client = boto_session.client("sts", config=BOTO_CONFIG)
         get_caller_identity_response = sts_client.get_caller_identity()
-    except (
-        botocore.exceptions.LoginTokenLoadError,
-        botocore.exceptions.NoCredentialsError,
-        botocore.exceptions.PartialCredentialsError,
-        botocore.exceptions.CredentialRetrievalError,
-        botocore.exceptions.UnknownCredentialError,
-        botocore.exceptions.ClientError,
-        botocore.exceptions.LoginRefreshRequired,
-    ) as ex:
-        if isinstance(ex, botocore.exceptions.ClientError) and ex.response["Error"].get("Code") not in (
-            "InvalidClientTokenId",
-            "InvalidIdentityToken",
-            "ExpiredToken",
-            "SignatureDoesNotMatch",
-        ):
-            raise
-        print("No or invalid AWS credentials configured for partition 'aws'")
+    except (botocore.exceptions.BotoCoreError, botocore.exceptions.ClientError) as ex:
+        print("Unable to validate AWS credentials for partition 'aws': {}".format(ex))
         sys.exit(1)
 
     # Get account details and validate partition
