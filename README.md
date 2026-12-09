@@ -238,6 +238,7 @@ The following IAM policy types are analyzed:
 * SageMaker model package group policies
 * SageMaker partner app policies
 * SageMaker pipeline policies
+* SageMaker training plan policies
 * Secrets manager secret policies
 * Security Hub product subscription policies
 * Service Catalog AppRegistry application policies
