@@ -91,6 +91,12 @@ CUSTOM_POLICY_CHECK_DETAILS = [
         "description": "The policy trusts a canonical user ID. Consider migrating to regular AWS IAM ARN specifiers instead.",
         "finding_link": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html",
     },
+    {
+        "finding_type": "WARNING",
+        "finding_issue_code": "TRUSTED_CLOUDFRONT_ORIGIN_ACCESS_IDENTITY",
+        "description": "The policy trusts a legacy CloudFront Origin Access Identity principal. Consider migrating to CloudFront Origin Access Control instead.",
+        "finding_link": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+    },
 ]
 
 
@@ -166,6 +172,10 @@ class PolicyAnalyzer:
                                         results["TRUSTED_OUTSIDE_PRINCIPAL_WITH_CONDITIONS"].add(value)
                                     else:
                                         results["TRUSTED_OUTSIDE_PRINCIPAL"].add(value)
+
+                            # Handle CloudFront Origin Access Identity principals
+                            elif key == "AWS" and ":cloudfront:user/CloudFront Origin Access Identity" in value:
+                                results["TRUSTED_CLOUDFRONT_ORIGIN_ACCESS_IDENTITY"].add(value)
 
                             # Handle CanonicalUser principals
                             elif key == "CanonicalUser":
