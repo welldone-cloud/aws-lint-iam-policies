@@ -213,6 +213,7 @@ The following IAM policy types are analyzed:
 * Rekognition custom labels project policies
 * Resource Explorer view policies
 * Resource Groups group policies
+* Route53 Global Resolver DNS view policies
 * Route53 Profiles profile policies
 * Route53 Resolver firewall rule group policies
 * Route53 Resolver resolver rule policies
