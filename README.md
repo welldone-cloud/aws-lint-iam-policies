@@ -199,6 +199,7 @@ The following IAM policy types are analyzed:
 * Network Firewall policy policies
 * Network Firewall rule group policies
 * ODB cloud exadata infrastructure policies
+* ODB Exascale DB storage vault policies
 * ODB network policies
 * OpenSearch domain policies
 * Organizations delegation policies
