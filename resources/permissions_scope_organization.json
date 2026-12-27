@@ -151,6 +151,8 @@
                 "sso:List*",
                 "vpc-lattice:Get*",
                 "vpc-lattice:List*",
+                "wafv2:Get*",
+                "wafv2:List*",
                 "xray:List*"
             ],
             "Resource": "*"
