@@ -116,15 +116,15 @@ The following IAM policy types are analyzed:
 * ARC cluster policies
 * ARC region switch plan policies
 * Backup vault policies
+* BCM dashboard policies
 * Bedrock custom model policies
 * Bedrock guardrail policies
 * Bedrock guardrail profile policies
 * Bedrock knowledge base policies
-* BCM dashboard policies
 * Billing view policies
-* CloudFront VPC origin policies
 * Cloud Map namespace policies
 * Cloud WAN core network policies
+* CloudFront VPC origin policies
 * CloudHSM backup policies
 * CloudTrail channel policies
 * CloudTrail dashboard policies
@@ -172,9 +172,9 @@ The following IAM policy types are analyzed:
 * Glue data catalog policies
 * Glue database policies
 * Glue table policies
+* IAM group inline policies
 * IAM Identity Center application policies
 * IAM Identity Center permission set inline policies
-* IAM group inline policies
 * IAM managed policies
 * IAM role inline policies
 * IAM role trust policies
@@ -217,8 +217,8 @@ The following IAM policy types are analyzed:
 * Route53 Global Resolver DNS view policies
 * Route53 Profiles profile policies
 * Route53 Resolver firewall rule group policies
-* Route53 Resolver resolver rule policies
 * Route53 Resolver resolver query log config policies
+* Route53 Resolver resolver rule policies
 * S3 access grants instance policies
 * S3 access point policies
 * S3 bucket policies
@@ -269,6 +269,8 @@ The following IAM policy types are analyzed:
 * VPC Traffic Mirroring target policies
 * VPC Transit Gateway multicast domain policies
 * VPC Transit Gateway policies
+* WAF regional rule group policies
+* WAF rule group policies
 * WAFv2 rule group policies
 * X-Ray policies
 
