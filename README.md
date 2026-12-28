@@ -208,6 +208,7 @@ The following IAM policy types are analyzed:
 * Outposts local gateway route table policies
 * Outposts outpost policies
 * Outposts site policies
+* Payment Cryptography key policies
 * RDS Aurora cluster policies
 * Redshift serverless snapshot policies
 * Redshift serverless workgroup policies

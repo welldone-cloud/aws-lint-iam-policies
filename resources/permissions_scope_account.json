@@ -82,6 +82,8 @@
                 "odb:Get*",
                 "organizations:Describe*",
                 "organizations:List*",
+                "payment-cryptography:Get*",
+                "payment-cryptography:List*",
                 "ram:Get*",
                 "ram:List*",
                 "redshift-serverless:Get*",
