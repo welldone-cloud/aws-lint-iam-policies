@@ -32,6 +32,8 @@
                 "codebuild:List*",
                 "codeconnections:Get*",
                 "datazone:Get*",
+                "dsql:Get*",
+                "dsql:List*",
                 "dynamodb:Describe*",
                 "dynamodb:Get*",
                 "dynamodb:List*",

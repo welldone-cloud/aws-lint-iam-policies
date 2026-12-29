@@ -115,6 +115,7 @@ The following IAM policy types are analyzed:
 * AppSync GraphQL API policies
 * ARC cluster policies
 * ARC region switch plan policies
+* Aurora DSQL cluster policies
 * Backup vault policies
 * BCM dashboard policies
 * Bedrock custom model policies
