@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for guardrails_page in list_guardrails_paginator.paginate():
             for guardrail in guardrails_page["guardrails"]:
-
                 # Fetch the resource policy
                 try:
                     get_resource_policy_response = bedrock_client.get_resource_policy(resourceArn=guardrail["arn"])

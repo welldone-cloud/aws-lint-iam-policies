@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     while True:
         list_images_response = image_builder_client.list_images(**call_params_list_images)
         for image in list_images_response["imageVersionList"]:
-
             # Iterate all image build versions
             call_params_list_image_build_versions = {"imageVersionArn": image["arn"]}
             while True:
@@ -42,9 +41,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                     )
 
                 try:
-                    call_params_list_image_build_versions["nextToken"] = list_image_build_versions_response[
-                        "nextToken"
-                    ]
+                    call_params_list_image_build_versions["nextToken"] = list_image_build_versions_response["nextToken"]
                 except KeyError:
                     break
 

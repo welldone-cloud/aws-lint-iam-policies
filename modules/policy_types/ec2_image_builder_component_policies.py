@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     while True:
         list_components_response = image_builder_client.list_components(**call_params_list_components)
         for component in list_components_response["componentVersionList"]:
-
             # Iterate all component build versions
             call_params_list_component_build_versions = {"componentVersionArn": component["arn"]}
             while True:

@@ -11,7 +11,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for instances_page in instance_paginator.paginate():
             for instance in instances_page["Instances"]:
-
                 # Skip if this instance lives in a different AWS account, which happens when having SSO set up in the
                 # Organizations management account, but running this script in an Organizations member account.
                 if instance["OwnerAccountId"] != account_id:
@@ -23,7 +22,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                 try:
                     for permission_set_page in permission_set_paginator.paginate(InstanceArn=instance_arn):
                         for permission_set_arn in permission_set_page["PermissionSets"]:
-
                             # Get inline policy
                             get_inline_policy_response = sso_client.get_inline_policy_for_permission_set(
                                 InstanceArn=instance_arn,

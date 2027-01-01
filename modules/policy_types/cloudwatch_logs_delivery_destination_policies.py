@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all delivery destinations
     for delivery_destinations_page in delivery_destinations_paginator.paginate():
         for delivery_destination in delivery_destinations_page["deliveryDestinations"]:
-
             # Get the delivery destination policy
             get_delivery_destination_policy_response = logs_client.get_delivery_destination_policy(
                 deliveryDestinationName=delivery_destination["name"]

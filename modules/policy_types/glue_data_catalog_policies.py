@@ -17,7 +17,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         source_service=SOURCE_SERVICE,
         resource_type="AWS::Athena::DataCatalog",
         resource_name="catalog",
-        resource_arn="arn:aws:glue:{}:{}:catalog".format(region, account_id),
+        resource_arn=f"arn:aws:glue:{region}:{account_id}:catalog",
         policy_document=get_resource_policy_response["PolicyInJson"],
         access_analyzer_type="RESOURCE_POLICY",
     )

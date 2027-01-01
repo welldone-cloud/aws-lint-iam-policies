@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for instances_page in instances_paginator.paginate():
             for instance in instances_page["Instances"]:
-
                 # Skip if this instance lives in a different AWS account, which happens when having SSO set up in the
                 # Organizations management account, but running this script in an Organizations member account.
                 if instance["OwnerAccountId"] != account_id:
@@ -23,7 +22,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                 applications_paginator = sso_client.get_paginator("list_applications")
                 for applications_page in applications_paginator.paginate(InstanceArn=instance["InstanceArn"]):
                     for application in applications_page["Applications"]:
-
                         # Skip if application is not associated with the account analyzed
                         if "ApplicationAccount" in application and application["ApplicationAccount"] != account_id:
                             continue
@@ -37,7 +35,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                                 ApplicationArn=application["ApplicationArn"]
                             ):
                                 for authentication_method in authentication_methods_page["AuthenticationMethods"]:
-
                                     # Skip if the authentication method is not IAM
                                     if authentication_method["AuthenticationMethodType"] != "IAM":
                                         continue

@@ -11,7 +11,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for projects_page in describe_projects_paginator.paginate():
             for project in projects_page["ProjectDescriptions"]:
-
                 # Iterate all policies of the project
                 list_project_policies_paginator = rekognition_client.get_paginator("list_project_policies")
                 for policies_page in list_project_policies_paginator.paginate(ProjectArn=project["ProjectArn"]):

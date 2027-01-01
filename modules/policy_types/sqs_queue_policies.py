@@ -9,7 +9,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
 
     # Iterate all SQS queues
     for queues_page in queues_paginator.paginate():
-        if not "QueueUrls" in queues_page:
+        if "QueueUrls" not in queues_page:
             continue
         for queue_url in queues_page["QueueUrls"]:
             # Fetch the queue policy and skip validation if there is none

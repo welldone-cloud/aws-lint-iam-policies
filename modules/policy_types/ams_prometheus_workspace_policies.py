@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all workspaces
     for workspaces_page in workspaces_paginator.paginate():
         for workspace in workspaces_page["workspaces"]:
-
             # Fetch the workspace resource policy
             try:
                 describe_resource_policy_response = amp_client.describe_resource_policy(

@@ -1,9 +1,10 @@
-import boto3
-import botocore.exceptions
 import fnmatch
 import json
 import os
 import pathlib
+
+import boto3
+import botocore.exceptions
 
 from modules.account_analyzer import AccountAnalyzer
 
@@ -13,7 +14,6 @@ FILE_PATH_REQUIRED_IAM_PERMISSIONS = os.path.join("resources", "permissions_scop
 
 
 class OrganizationAnalyzer:
-
     @staticmethod
     def _create_inline_session_policy(iam_client):
         # Get the actions that the AWS ReadOnlyAccess managed IAM policy currently allows
@@ -27,10 +27,8 @@ class OrganizationAnalyzer:
 
         # Get the actions that the script currently requires for account analysis
         policy_file_path = os.path.join(pathlib.Path(__file__).parent.parent, FILE_PATH_REQUIRED_IAM_PERMISSIONS)
-        with open(policy_file_path, "r") as policy_file:
-            actions_required_by_script = OrganizationAnalyzer._get_actions_allowed_by_iam_policy(
-                json.load(policy_file)
-            )
+        with open(policy_file_path) as policy_file:
+            actions_required_by_script = OrganizationAnalyzer._get_actions_allowed_by_iam_policy(json.load(policy_file))
 
         # Determine the actions that the AWS ReadOnlyAccess managed IAM policy currently does not allow but the script
         # currently requires
@@ -116,9 +114,8 @@ class OrganizationAnalyzer:
 
     def analyze_organization(self):
         print(
-            "Analyzing organization ID {} under management account ID {}".format(
-                self._organization_id, self._management_account_id
-            )
+            f"Analyzing organization ID {self._organization_id} under management account "
+            f"ID {self._management_account_id}"
         )
 
         # We only require read-only access to Organizations member accounts, even if users provide a role that has
@@ -131,9 +128,8 @@ class OrganizationAnalyzer:
             inline_session_policy = OrganizationAnalyzer._create_inline_session_policy(iam_client)
         except botocore.exceptions.ClientError:
             self._result_collector.submit_error(
-                "Error for account ID {}: cannot communicate with the IAM service in the Organizations management account".format(
-                    self._management_account_id
-                )
+                f"Error for account ID {self._management_account_id}: cannot communicate with the IAM service in the "
+                "Organizations management account"
             )
             return
 
@@ -164,7 +160,7 @@ class OrganizationAnalyzer:
                 # Skip accounts that are not active
                 if account["Status"] != "ACTIVE":
                     self._result_collector.submit_error(
-                        "Error for account ID {}: account status is not active".format(account_id)
+                        f"Error for account ID {account_id}: account status is not active"
                     )
                     continue
 
@@ -203,14 +199,13 @@ class OrganizationAnalyzer:
                         botocore.exceptions.ReadTimeoutError,
                     ):
                         self._result_collector.submit_error(
-                            "Error for account ID {}: connection error when trying to assume specified member accounts role".format(
-                                account_id
-                            )
+                            f"Error for account ID {account_id}: connection error when trying to assume specified "
+                            "member accounts role"
                         )
                         continue
 
-                    # The management account session may use an opt-in region that is not enabled in a member account. Thus use
-                    # the default region here for the account session.
+                    # The management account session may use an opt-in region that is not enabled in a member account.
+                    # Thus use the default region here for the account session.
                     account_session = boto3.Session(
                         aws_access_key_id=assume_role_response["Credentials"]["AccessKeyId"],
                         aws_secret_access_key=assume_role_response["Credentials"]["SecretAccessKey"],

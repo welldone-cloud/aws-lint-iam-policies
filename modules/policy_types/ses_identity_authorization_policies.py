@@ -25,8 +25,8 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                         region=region,
                         source_service=SOURCE_SERVICE,
                         resource_type="AWS::SES::EmailIdentity",
-                        resource_name="{}:{}".format(identity_name, policy_name),
-                        resource_arn="arn:aws:ses:{}:{}:identity/{}".format(region, account_id, identity_name),
+                        resource_name=f"{identity_name}:{policy_name}",
+                        resource_arn=f"arn:aws:ses:{region}:{account_id}:identity/{identity_name}",
                         policy_document=get_identity_policies_response["Policies"][policy_name],
                         access_analyzer_type="RESOURCE_POLICY",
                     )

@@ -58,50 +58,69 @@ CUSTOM_POLICY_CHECK_DETAILS = [
     {
         "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_IDENTITY_PROVIDER",
-        "description": "The policy trusts identity providers to verify caller identities. A review is recommended to determine whether this is the desired setup. Trusted identity providers: {}",
+        "description": (
+            "The policy trusts identity providers to verify caller identities. A review is recommended to "
+            "determine whether this is the desired setup. Trusted identity providers: {}"
+        ),
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
     },
     {
         "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_OUTSIDE_PRINCIPAL",
-        "description": "The policy trusts principals outside the analyzed AWS account. A review is recommended to determine whether this is the desired setup. Trusted principals: {}",
+        "description": (
+            "The policy trusts principals outside the analyzed AWS account. A review is recommended to "
+            "determine whether this is the desired setup. Trusted principals: {}"
+        ),
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
         "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_OUTSIDE_PRINCIPAL_WITH_CONDITIONS",
-        "description": "The policy trusts principals outside the analyzed AWS account, restricted by conditions. A review is recommended to determine whether this is the desired setup. Trusted principals: {}",
+        "description": (
+            "The policy trusts principals outside the analyzed AWS account, restricted by conditions. A "
+            "review is recommended to determine whether this is the desired setup. Trusted principals: {}"
+        ),
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
         "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_WILDCARD_PRINCIPAL",
-        "description": "The policy trusts the wildcard principal ('*'). A review is recommended to determine whether this is the desired setup.",
+        "description": (
+            "The policy trusts the wildcard principal ('*'). A review is recommended to determine whether "
+            "this is the desired setup."
+        ),
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
         "finding_type": "SECURITY_WARNING",
         "finding_issue_code": "TRUSTED_WILDCARD_PRINCIPAL_WITH_CONDITIONS",
-        "description": "The policy trusts the wildcard principal ('*'), restricted by conditions. A review is recommended to determine whether this is the desired setup.",
+        "description": (
+            "The policy trusts the wildcard principal ('*'), restricted by conditions. A review is "
+            "recommended to determine whether this is the desired setup."
+        ),
         "finding_link": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
     },
     {
         "finding_type": "WARNING",
         "finding_issue_code": "TRUSTED_CANONICAL_USER_ID",
-        "description": "The policy trusts a canonical user ID. Consider migrating to regular AWS IAM ARN specifiers instead.",
+        "description": (
+            "The policy trusts a canonical user ID. Consider migrating to regular AWS IAM ARN specifiers instead."
+        ),
         "finding_link": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html",
     },
     {
         "finding_type": "WARNING",
         "finding_issue_code": "TRUSTED_CLOUDFRONT_ORIGIN_ACCESS_IDENTITY",
-        "description": "The policy trusts a legacy CloudFront Origin Access Identity principal. Consider migrating to CloudFront Origin Access Control instead.",
+        "description": (
+            "The policy trusts a legacy CloudFront Origin Access Identity principal. Consider migrating to "
+            "CloudFront Origin Access Control instead."
+        ),
         "finding_link": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
     },
 ]
 
 
 class PolicyAnalyzer:
-
     @staticmethod
     def _get_custom_policy_check_results(policy, account_id, trusted_accounts):
         results = {check["finding_issue_code"]: set() for check in CUSTOM_POLICY_CHECK_DETAILS}
@@ -120,8 +139,8 @@ class PolicyAnalyzer:
                 if not isinstance(statement, dict):
                     continue
 
-                # Skip if there is no "Principal" element in the statement. "NotPrincipal" elements are not analyzed, because
-                # Access Analyzer already reports on their usage.
+                # Skip if there is no "Principal" element in the statement. "NotPrincipal" elements are not analyzed,
+                # because Access Analyzer already reports on their usage.
                 if "Principal" not in statement:
                     continue
 
@@ -131,7 +150,7 @@ class PolicyAnalyzer:
 
                 # Determine if the statement has non-empty conditions set
                 statement_has_conditions = False
-                if "Condition" in statement and statement["Condition"]:
+                if statement.get("Condition"):
                     statement_has_conditions = True
 
                 # Handle case: "Principal": "*"

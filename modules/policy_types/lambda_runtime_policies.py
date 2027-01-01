@@ -12,7 +12,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for lambda_runtimes_page in lambda_runtimes_paginator.paginate():
             for lambda_runtime in lambda_runtimes_page["Items"]:
-
                 # Fetch the policy of the runtime
                 try:
                     get_policy_response = lambda_client.get_resource_policy(ResourceArn=lambda_runtime["Arn"])
@@ -37,5 +36,5 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         lambda_core_client.exceptions.from_code("AccessDeniedException"),
         lambda_core_client.exceptions.from_code("403"),
     ) as ex:
-        if not "Unable to determine service/operation name" in ex.response["Error"].get("Message", ""):
+        if "Unable to determine service/operation name" not in ex.response["Error"].get("Message", ""):
             raise

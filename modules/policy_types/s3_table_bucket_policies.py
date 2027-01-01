@@ -11,7 +11,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for table_bucket_page in table_buckets_paginator.paginate():
             for table_bucket in table_bucket_page["tableBuckets"]:
-
                 # Fetch table bucket policy
                 try:
                     get_table_bucket_policy_response = s3_client.get_table_bucket_policy(

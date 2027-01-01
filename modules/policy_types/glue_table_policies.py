@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all databases
     for databases_page in databases_paginator.paginate():
         for database in databases_page["DatabaseList"]:
-
             # Iterate all tables in the database
             tables_paginator = glue_client.get_paginator("get_tables")
             for tables_page in tables_paginator.paginate(DatabaseName=database["Name"]):

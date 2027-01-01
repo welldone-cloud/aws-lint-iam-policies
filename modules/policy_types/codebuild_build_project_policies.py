@@ -11,7 +11,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for build_projects_page in build_projects_paginator.paginate():
             for build_project_name in build_projects_page["projects"]:
-                build_project_arn = "arn:aws:codebuild:{}:{}:project/{}".format(region, account_id, build_project_name)
+                build_project_arn = f"arn:aws:codebuild:{region}:{account_id}:project/{build_project_name}"
 
                 # Fetch resource policy
                 try:

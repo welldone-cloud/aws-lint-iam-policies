@@ -23,7 +23,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
             policies_paginator = ssm_client.get_paginator("get_resource_policies")
             for policies_page in policies_paginator.paginate(ResourceArn=parameter["ARN"]):
                 for policy in policies_page["Policies"]:
-
                     policy_analysis_function(
                         account_id=account_id,
                         region=region,

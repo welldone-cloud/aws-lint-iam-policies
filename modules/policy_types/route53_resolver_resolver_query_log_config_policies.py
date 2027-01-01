@@ -12,7 +12,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all query log configs
     for resolver_query_log_configs_page in resolver_query_log_configs_paginator.paginate():
         for resolver_query_log_config in resolver_query_log_configs_page["ResolverQueryLogConfigs"]:
-
             # Fetch the resource policy
             try:
                 get_resolver_query_log_config_policy_response = route53_client.get_resolver_query_log_config_policy(

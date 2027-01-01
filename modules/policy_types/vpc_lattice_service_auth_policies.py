@@ -11,7 +11,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for services_page in services_paginator.paginate():
             for service in services_page["items"]:
-
                 # Fetch the resource-based policy
                 get_auth_policy_response = vpc_lattice_client.get_auth_policy(resourceIdentifier=service["arn"])
 

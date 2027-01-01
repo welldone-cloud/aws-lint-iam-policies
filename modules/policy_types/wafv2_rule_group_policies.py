@@ -17,7 +17,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         while True:
             list_rule_groups_response = wafv2_client.list_rule_groups(**call_params)
             for rule_group in list_rule_groups_response["RuleGroups"]:
-
                 # Get the resource policy
                 try:
                     get_permission_policy_response = wafv2_client.get_permission_policy(ResourceArn=rule_group["ARN"])

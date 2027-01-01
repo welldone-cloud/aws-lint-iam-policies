@@ -1,18 +1,19 @@
 import csv
 import datetime
 import html
-import jinja2
 import json
 import os
-import pandas
 import pathlib
-import plotly.express
 import re
 import string
 import sys
-import time
 import threading
+import time
 import urllib.parse
+
+import jinja2
+import pandas
+import plotly.express
 
 RESULTS_DIRECTORY_NAME = "results"
 
@@ -22,6 +23,8 @@ RESULTS_FILE_HTML_TEMPLATE_PATH = os.path.join(
     pathlib.Path(__file__).parent.parent, "resources", "results_html_template.jinja2"
 )
 
+HTML_FONT_FAMILY = "Verdana, sans-serif"
+
 POLICIES_DIRECTORY_NAME = "policies_{}"
 
 TIMESTAMP_FORMAT = "%Y%m%d%H%M%S"
@@ -30,7 +33,6 @@ VALID_FILE_NAME_CHARACTERS = string.ascii_letters + string.digits + "_+=,.@-"
 
 
 class ResultCollector:
-
     @staticmethod
     def _escape_csv_formula_characters(value):
         formula_characters = ("=", "+", "-", "@")
@@ -61,7 +63,7 @@ class ResultCollector:
         figure.update_layout(
             margin=dict(t=25, l=30, r=70, b=10),
             showlegend=False,
-            font=dict(family="Verdana"),
+            font=dict(family=HTML_FONT_FAMILY),
         )
         return ResultCollector._get_div_element_for_plotly_figure(figure)
 
@@ -73,7 +75,7 @@ class ResultCollector:
             yaxis=dict(title=dict(text=y_axis), fixedrange=True),
             margin=dict(t=25, l=90, r=70, b=10),
             showlegend=False,
-            font=dict(family="Verdana"),
+            font=dict(family=HTML_FONT_FAMILY),
         )
         return ResultCollector._get_div_element_for_plotly_figure(figure)
 
@@ -84,7 +86,7 @@ class ResultCollector:
         figure.update_layout(
             margin=dict(t=25, l=30, r=70, b=10),
             showlegend=False,
-            font=dict(family="Verdana"),
+            font=dict(family=HTML_FONT_FAMILY),
         )
         return ResultCollector._get_div_element_for_plotly_figure(figure)
 
@@ -103,7 +105,7 @@ class ResultCollector:
 
         # Set forth a unique run timestamp and create the policies directory
         while True:
-            self._run_timestamp = datetime.datetime.now(datetime.timezone.utc).strftime(TIMESTAMP_FORMAT)
+            self._run_timestamp = datetime.datetime.now(datetime.UTC).strftime(TIMESTAMP_FORMAT)
             self._policies_directory = os.path.join(
                 self._results_directory, POLICIES_DIRECTORY_NAME.format(self._run_timestamp)
             )
@@ -207,7 +209,7 @@ class ResultCollector:
             }
 
         # Render HTML template and write output
-        with open(RESULTS_FILE_HTML_TEMPLATE_PATH, "r") as template_file:
+        with open(RESULTS_FILE_HTML_TEMPLATE_PATH) as template_file:
             jinja_template = jinja2.Template(
                 template_file.read(),
                 autoescape=True,
@@ -220,6 +222,7 @@ class ResultCollector:
             out_file.write(
                 jinja_template.render(
                     to_safe_href_url=self._to_safe_href_url,
+                    font_family=HTML_FONT_FAMILY,
                     invocation=self._result_collection["_metadata"]["invocation"],
                     account_id=self._result_collection["_metadata"]["account_id"],
                     principal=self._result_collection["_metadata"]["principal"],
@@ -252,15 +255,14 @@ class ResultCollector:
         with self._write_policy_file_lock:
             file_index = 0
             while True:
-                suffix = "" if file_index == 0 else "_{}".format(file_index)
-                policy_file_name = "{}_{}_{}_{}_{}{}.json".format(
-                    account_id, region, source_service, resource_type, resource_name, suffix
-                )
+                suffix = "" if file_index == 0 else f"_{file_index}"
+                policy_file_name = f"{account_id}_{region}_{source_service}_{resource_type}_{resource_name}{suffix}"
                 policy_file_name = re.sub(
                     "_+",
                     "_",
                     "".join(char if char in VALID_FILE_NAME_CHARACTERS else "_" for char in policy_file_name),
                 )
+                policy_file_name += ".json"
                 policy_file = os.path.join(self._policies_directory, policy_file_name)
                 if os.path.isfile(policy_file):
                     file_index += 1

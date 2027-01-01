@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all S3 file systems
     for file_systems_page in file_systems_paginator.paginate():
         for file_system in file_systems_page["fileSystems"]:
-
             # Fetch the file system policy
             try:
                 get_file_system_policy_response = s3_client.get_file_system_policy(

@@ -11,13 +11,11 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     outposts_with_s3_paginator = s3_outposts_client.get_paginator("list_outposts_with_s3")
     for outposts_page in outposts_with_s3_paginator.paginate():
         for outpost in outposts_page["Outposts"]:
-
             # Iterate all buckets available on the Outpost
             call_params = {"AccountId": account_id, "OutpostId": outpost["OutpostId"]}
             while True:
                 list_regional_buckets_response = s3_control_client.list_regional_buckets(**call_params)
                 for bucket in list_regional_buckets_response["RegionalBucketList"]:
-
                     # Fetch the bucket policy
                     try:
                         get_bucket_policy_response = s3_control_client.get_bucket_policy(

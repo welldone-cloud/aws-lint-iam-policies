@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all ID mapping workflows
     for id_mapping_workflow_page in id_mapping_workflows_paginator.paginate():
         for id_mapping_workflow in id_mapping_workflow_page["workflowSummaries"]:
-
             # Fetch the resource policy
             try:
                 get_policy_response = entity_resolution_client.get_policy(arn=id_mapping_workflow["workflowArn"])

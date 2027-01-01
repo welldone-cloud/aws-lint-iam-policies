@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 
 import argparse
-import boto3
-import botocore.config
-import botocore.exceptions
 import enum
 import importlib.metadata
 import os
-import packaging.requirements
-import packaging.version
 import pathlib
 import re
 import sys
+
+import boto3
+import botocore.config
+import botocore.exceptions
+import packaging.requirements
+import packaging.version
 
 from modules.account_analyzer import AccountAnalyzer
 from modules.organization_analyzer import OrganizationAnalyzer
@@ -51,12 +52,12 @@ def parse_scope(val):
     except KeyError:
         raise argparse.ArgumentTypeError(
             "Invalid scope value: {}. Must be one of: {}".format(val, ", ".join(s.name for s in Scope))
-        )
+        ) from None
 
 
 def parse_member_accounts_role(val):
     if not PATTERN_AWS_ROLE_NAME.fullmatch(val):
-        raise argparse.ArgumentTypeError("Invalid IAM role name: {}".format(val))
+        raise argparse.ArgumentTypeError(f"Invalid IAM role name: {val}")
     return val
 
 
@@ -64,42 +65,42 @@ def parse_policy_types(val):
     supported_policy_types = PolicyAnalyzer.get_supported_policy_types()
     for policy_type in val.split(","):
         if policy_type not in supported_policy_types:
-            raise argparse.ArgumentTypeError("Unrecognized policy type name: {}".format(policy_type))
+            raise argparse.ArgumentTypeError(f"Unrecognized policy type name: {policy_type}")
     return val.split(",")
 
 
 def parse_regions(val):
     for region in val.split(","):
         if not PATTERN_AWS_REGION.fullmatch(region):
-            raise argparse.ArgumentTypeError("Invalid region format: {}".format(region))
+            raise argparse.ArgumentTypeError(f"Invalid region format: {region}")
     return val.split(",")
 
 
 def parse_organizations_accounts(val):
     for account in val.split(","):
         if not PATTERN_AWS_ACCOUNT_ID.fullmatch(account):
-            raise argparse.ArgumentTypeError("Invalid account ID format: {}".format(account))
+            raise argparse.ArgumentTypeError(f"Invalid account ID format: {account}")
     return val.split(",")
 
 
 def parse_trusted_accounts(val):
     for account in val.split(","):
         if account != "SAMEORG" and not PATTERN_AWS_ACCOUNT_ID.fullmatch(account):
-            raise argparse.ArgumentTypeError("Invalid account ID format: {}".format(account))
+            raise argparse.ArgumentTypeError(f"Invalid account ID format: {account}")
     return val.split(",")
 
 
 def parse_ous(val):
     for ou in val.split(","):
         if not PATTERN_AWS_ORGANIZATIONAL_UNIT.fullmatch(ou):
-            raise argparse.ArgumentTypeError("Invalid OU ID format: {}".format(ou))
+            raise argparse.ArgumentTypeError(f"Invalid OU ID format: {ou}")
     return val.split(",")
 
 
 def parse_issue_codes(val):
     for issue_code in val.split(","):
         if not PATTERN_FINDING_ISSUE_CODE.fullmatch(issue_code):
-            raise argparse.ArgumentTypeError("Invalid issue code format: {}".format(issue_code))
+            raise argparse.ArgumentTypeError(f"Invalid issue code format: {issue_code}")
     return val.split(",")
 
 
@@ -123,7 +124,7 @@ def validate_args(parser, args):
         )
         for var_name, arg_name in denied_args:
             if getattr(args, var_name):
-                parser.error("argument {}: not allowed when listing policy types".format(arg_name))
+                parser.error(f"argument {arg_name}: not allowed when listing policy types")
 
     elif args.scope == Scope.ACCOUNT:
         denied_args = (
@@ -135,28 +136,26 @@ def validate_args(parser, args):
         )
         for var_name, arg_name in denied_args:
             if getattr(args, var_name):
-                parser.error("argument {}: not allowed when using scope {}".format(arg_name, Scope.ACCOUNT.name))
+                parser.error(f"argument {arg_name}: not allowed when using scope {Scope.ACCOUNT.name}")
 
         if "SAMEORG" in args.trusted_accounts:
             parser.error(
-                "argument --trusted-accounts: SAMEORG only supported when using scope {}".format(
-                    Scope.ORGANIZATION.name
-                )
+                f"argument --trusted-accounts: SAMEORG only supported when using scope {Scope.ORGANIZATION.name}"
             )
 
     elif args.scope == Scope.ORGANIZATION:
         required_args = (("member_accounts_role", "--member-accounts-role"),)
         for var_name, arg_name in required_args:
             if not getattr(args, var_name):
-                parser.error("argument {}: required when using scope {}".format(arg_name, Scope.ORGANIZATION.name))
+                parser.error(f"argument {arg_name}: required when using scope {Scope.ORGANIZATION.name}")
 
 
 if __name__ == "__main__":
     # Check runtime environment
-    if sys.version_info < (3, 11):
+    if sys.version_info < (3, 11):  # noqa: UP036
         print("Python version 3.11 or higher required")
         sys.exit(1)
-    with open(os.path.join(pathlib.Path(__file__).parent, REQUIREMENTS_FILE), "r") as requirements_file:
+    with open(os.path.join(pathlib.Path(__file__).parent, REQUIREMENTS_FILE)) as requirements_file:
         for requirements_line in requirements_file.read().splitlines():
             requirement = packaging.requirements.Requirement(requirements_line)
             expected_version_specifier = requirement.specifier
@@ -164,8 +163,8 @@ if __name__ == "__main__":
                 installed_version = packaging.version.parse(importlib.metadata.version(requirement.name))
                 if installed_version not in expected_version_specifier:
                     raise ImportError()
-            except:
-                print("Unfulfilled requirement: {}".format(requirements_line))
+            except Exception:
+                print(f"Unfulfilled requirement: {requirements_line}")
                 sys.exit(1)
 
     # Parse arguments
@@ -180,7 +179,10 @@ if __name__ == "__main__":
     mutually_exclusive_args.add_argument(
         "--scope",
         type=parse_scope,
-        help="Use either 'ACCOUNT' to target a single account or 'ORGANIZATION' to target multiple accounts of an Organization.",
+        help=(
+            "Use either 'ACCOUNT' to target a single account or 'ORGANIZATION' to target multiple accounts of an "
+            "Organization."
+        ),
     )
     parser.add_argument(
         "--member-accounts-role",
@@ -195,7 +197,10 @@ if __name__ == "__main__":
         "--trusted-accounts",
         default=[],
         type=parse_trusted_accounts,
-        help="Treat the specified comma-separated list of account IDs as trusted and do not generate trusted outside principal findings for them. Use 'SAMEORG' to refer to all accounts that belong to the Organization.",
+        help=(
+            "Treat the specified comma-separated list of account IDs as trusted and do not generate trusted outside "
+            "principal findings for them. Use 'SAMEORG' to refer to all accounts that belong to the Organization."
+        ),
     )
     parser.add_argument(
         "--exclude-policy-types",
@@ -272,7 +277,7 @@ if __name__ == "__main__":
         if not boto_session.region_name:
             boto_session = boto3.Session(profile_name=args.profile, region_name=AWS_DEFAULT_REGION)
     except botocore.exceptions.BotoCoreError as ex:
-        print("Error: {}".format(ex))
+        print(f"Error: {ex}")
         sys.exit(1)
 
     # Validate provided credentials
@@ -280,7 +285,7 @@ if __name__ == "__main__":
         sts_client = boto_session.client("sts", config=BOTO_CONFIG)
         get_caller_identity_response = sts_client.get_caller_identity()
     except (botocore.exceptions.BotoCoreError, botocore.exceptions.ClientError) as ex:
-        print("Unable to validate AWS credentials for partition 'aws': {}".format(ex))
+        print(f"Unable to validate AWS credentials for partition 'aws': {ex}")
         sys.exit(1)
 
     # Get account details and validate partition
@@ -288,7 +293,7 @@ if __name__ == "__main__":
     principal = get_caller_identity_response["Arn"]
     partition = principal.split(":")[1]
     if partition != "aws":
-        print("Invalid AWS partition '{}': only 'aws' is supported".format(partition))
+        print(f"Invalid AWS partition '{partition}': only 'aws' is supported")
         sys.exit(1)
 
     # Validate regions provided as arguments
@@ -303,7 +308,7 @@ if __name__ == "__main__":
         available_regions = {region["RegionName"] for region in describe_regions_response["Regions"]}
         for region in provided_regions:
             if region not in available_regions:
-                print("Unrecognized region: {}".format(region))
+                print(f"Unrecognized region: {region}")
                 sys.exit(1)
 
     # Handle ACCOUNT scope
@@ -341,9 +346,8 @@ if __name__ == "__main__":
                 sys.exit(1)
             if account_id != describe_organization_response["Organization"]["MasterAccountId"]:
                 print(
-                    "Need to run with credentials of the Organizations management account when using scope {}".format(
-                        Scope.ORGANIZATION.name
-                    )
+                    "Need to run with credentials of the Organizations management account when using "
+                    f"scope {Scope.ORGANIZATION.name}"
                 )
                 sys.exit(1)
 
@@ -353,7 +357,7 @@ if __name__ == "__main__":
                 try:
                     organizations_client.describe_account(AccountId=account)
                 except organizations_client.exceptions.AccountNotFoundException:
-                    print("Unrecognized account in Organization: {}".format(account))
+                    print(f"Unrecognized account in Organization: {account}")
                     sys.exit(1)
 
             # Validate OUs provided as arguments
@@ -362,7 +366,7 @@ if __name__ == "__main__":
                 try:
                     organizations_client.describe_organizational_unit(OrganizationalUnitId=ou)
                 except organizations_client.exceptions.OrganizationalUnitNotFoundException:
-                    print("Unrecognized OU in Organization: {}".format(ou))
+                    print(f"Unrecognized OU in Organization: {ou}")
                     sys.exit(1)
 
             # Populate trusted accounts when using SAMEORG

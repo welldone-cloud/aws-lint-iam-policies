@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all firewalls
     for firewall_page in firewall_paginator.paginate():
         for firewall in firewall_page["Firewalls"]:
-
             # Fetch the resource policy
             try:
                 describe_resource_policy_response = network_firewall_client.describe_resource_policy(

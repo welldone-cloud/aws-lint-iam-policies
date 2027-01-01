@@ -25,7 +25,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
                 source_service=SOURCE_SERVICE,
                 resource_type="AWS::S3Express::DirectoryBucket",
                 resource_name=bucket_name,
-                resource_arn="arn:aws:s3express:{}:{}:bucket/{}".format(region, account_id, bucket_name),
+                resource_arn=f"arn:aws:s3express:{region}:{account_id}:bucket/{bucket_name}",
                 policy_document=bucket_policy,
                 access_analyzer_type="RESOURCE_POLICY",
             )

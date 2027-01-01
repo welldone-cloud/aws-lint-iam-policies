@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all clusters
     for cluster_page in cluster_paginator.paginate():
         for cluster in cluster_page["ClusterInfoList"]:
-
             # Fetch the resource policy
             try:
                 get_cluster_policy_response = kafka_client.get_cluster_policy(ClusterArn=cluster["ClusterArn"])

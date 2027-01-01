@@ -29,7 +29,6 @@ def analyze(
         try:
             for policies_page in policies_paginator.paginate(resourceArns=[resource_arn]):
                 for policy in policies_page["policies"]:
-
                     # Skip if policy is empty
                     if not json.loads(policy):
                         continue

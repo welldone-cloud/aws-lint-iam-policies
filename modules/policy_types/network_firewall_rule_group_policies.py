@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     for rule_group_type in RULE_GROUP_TYPES:
         for rule_groups_page in list_rule_groups_paginator.paginate(Type=rule_group_type):
             for rule_group in rule_groups_page["RuleGroups"]:
-
                 # Fetch the resource policy
                 try:
                     describe_resource_policy_response = network_firewall_client.describe_resource_policy(

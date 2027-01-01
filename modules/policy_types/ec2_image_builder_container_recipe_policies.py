@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     while True:
         list_container_recipes_response = image_builder_client.list_container_recipes(**call_params)
         for container_recipe in list_container_recipes_response["containerRecipeSummaryList"]:
-
             # Fetch the container recipe policy
             get_container_recipe_policy_response = image_builder_client.get_container_recipe_policy(
                 containerRecipeArn=container_recipe["arn"]

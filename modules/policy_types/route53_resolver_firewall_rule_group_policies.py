@@ -13,7 +13,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for firewall_rule_groups_page in firewall_rule_groups_paginator.paginate():
             for firewall_rule_group in firewall_rule_groups_page["FirewallRuleGroups"]:
-
                 # Fetch the resource policy
                 get_firewall_rule_group_policy_response = route53_client.get_firewall_rule_group_policy(
                     Arn=firewall_rule_group["Arn"]

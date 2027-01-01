@@ -11,11 +11,8 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for service_networks_page in service_networks_paginator.paginate():
             for service_network in service_networks_page["items"]:
-
                 # Fetch the resource-based policy
-                get_auth_policy_response = vpc_lattice_client.get_auth_policy(
-                    resourceIdentifier=service_network["arn"]
-                )
+                get_auth_policy_response = vpc_lattice_client.get_auth_policy(resourceIdentifier=service_network["arn"])
 
                 # Skip if no policy is set
                 if "policy" not in get_auth_policy_response:

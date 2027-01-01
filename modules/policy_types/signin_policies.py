@@ -29,7 +29,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         source_service=SOURCE_SERVICE,
         resource_type="AWS::SignIn::ResourcePolicy",
         resource_name="SignInResourceBasedPolicy",
-        resource_arn="arn:aws:signin:{}:{}:ResourcePolicy".format(region, account_id),
+        resource_arn=f"arn:aws:signin:{region}:{account_id}:ResourcePolicy",
         policy_document=json.dumps(policy_document),
         access_analyzer_type="RESOURCE_POLICY",
         disabled_finding_issue_codes=["INVALID_EFFECT"],

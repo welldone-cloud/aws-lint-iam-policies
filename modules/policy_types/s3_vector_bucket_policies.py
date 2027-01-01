@@ -11,7 +11,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for vector_bucket_page in vector_buckets_paginator.paginate():
             for vector_bucket in vector_bucket_page["vectorBuckets"]:
-
                 # Fetch the vector bucket policy
                 try:
                     get_vector_bucket_policy_response = s3_client.get_vector_bucket_policy(

@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all ID namespaces
     for id_namespace_page in id_namespaces_paginator.paginate():
         for id_namespace in id_namespace_page["idNamespaceSummaries"]:
-
             # Fetch the resource policy
             try:
                 get_policy_response = entity_resolution_client.get_policy(arn=id_namespace["idNamespaceArn"])

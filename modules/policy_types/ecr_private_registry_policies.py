@@ -16,7 +16,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         source_service=SOURCE_SERVICE,
         resource_type="AWS::ECR::RegistryPolicy",
         resource_name=get_registry_policy_response["registryId"],
-        resource_arn="arn:aws:ecr:{}:{}".format(region, account_id),
+        resource_arn=f"arn:aws:ecr:{region}:{account_id}",
         policy_document=get_registry_policy_response["policyText"],
         access_analyzer_type="RESOURCE_POLICY",
     )

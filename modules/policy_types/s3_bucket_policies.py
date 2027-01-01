@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all buckets
     for buckets_page in list_buckets_paginator.paginate(BucketRegion=region):
         for bucket in buckets_page["Buckets"]:
-
             # Fetch bucket policy and skip those that do not have a bucket policy
             try:
                 get_bucket_policy_response = s3_client.get_bucket_policy(Bucket=bucket["Name"])

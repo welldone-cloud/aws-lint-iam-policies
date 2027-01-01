@@ -14,9 +14,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
         for environments_page in environments_paginator.paginate():
             for environment in environments_page["EnvironmentSummaryList"]:
                 # Fetch the environment policy
-                get_resource_policy_response = refactor_spaces_client.get_resource_policy(
-                    Identifier=environment["Arn"]
-                )
+                get_resource_policy_response = refactor_spaces_client.get_resource_policy(Identifier=environment["Arn"])
 
                 # Skip if the environment does not have a policy configured
                 if not json.loads(get_resource_policy_response["Policy"]):

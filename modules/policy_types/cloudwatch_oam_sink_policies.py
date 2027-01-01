@@ -10,7 +10,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     # Iterate all sinks
     for sinks_page in sinks_paginator.paginate():
         for sink in sinks_page["Items"]:
-
             # Retrieve the sink policy
             try:
                 get_sink_policy_response = oam_client.get_sink_policy(SinkIdentifier=sink["Arn"])

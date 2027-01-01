@@ -34,7 +34,7 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
             source_service=SOURCE_SERVICE,
             resource_type="AWS::RUM::AppMonitor",
             resource_name=app_monitor_name,
-            resource_arn="arn:aws:rum:{}:{}:appmonitor/{}".format(region, account_id, app_monitor_name),
+            resource_arn=f"arn:aws:rum:{region}:{account_id}:appmonitor/{app_monitor_name}",
             policy_document=get_resource_policy_response["PolicyDocument"],
             access_analyzer_type="RESOURCE_POLICY",
         )

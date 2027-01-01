@@ -4,7 +4,8 @@ RUN_IN_REGION = "ALL"
 
 SOURCE_SERVICE = "ram"
 
-# While some AWS documentation suggests "route53globalresolver:dns-view", the API actually uses "route53globalresolver:DnsView"
+# While some AWS documentation suggests "route53globalresolver:dns-view", the API actually
+# uses "route53globalresolver:DnsView"
 RAM_RESOURCE_TYPE = "route53globalresolver:DnsView"
 
 CFN_RESOURCE_TYPE = "AWS::Route53GlobalResolver::DnsView"

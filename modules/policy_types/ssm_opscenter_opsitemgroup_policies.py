@@ -15,7 +15,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     try:
         for policies_page in policies_paginator.paginate(ResourceArn=ops_item_group_arn):
             for policy in policies_page["Policies"]:
-
                 policy_analysis_function(
                     account_id=account_id,
                     region=region,

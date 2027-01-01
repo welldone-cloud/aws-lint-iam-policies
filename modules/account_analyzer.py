@@ -1,12 +1,12 @@
-import botocore.exceptions
 import concurrent.futures
 import os
 import traceback
 
-import modules.policy_types
+import botocore.exceptions
 
+import modules.policy_types
 from modules.policy_analyzer import PolicyAnalyzer
-from modules.policy_types import *
+from modules.policy_types import *  # noqa: F403
 
 THREADS_PER_CPU_AVAILABLE = 4
 
@@ -20,7 +20,6 @@ class InterruptibleThreadPoolExecutor(concurrent.futures.ThreadPoolExecutor):
 
 
 class AccountAnalyzer:
-
     def __init__(
         self,
         account_id,
@@ -53,17 +52,13 @@ class AccountAnalyzer:
                     ram_resource_types_per_region[region].add(resource["type"])
         except Exception as ex:
             self._result_collector.submit_error(
-                "Error for account ID {}, region {}: cannot communicate with AWS RAM service: {} ({})".format(
-                    self._account_id,
-                    region,
-                    type(ex).__name__,
-                    str(ex),
-                )
+                f"Error for account ID {self._account_id}, region {region}: cannot communicate with AWS RAM "
+                f"service: {type(ex).__name__} ({ex!s})"
             )
             ram_resource_types_per_region[region] = None
 
     def analyze_account(self):
-        print("Analyzing account ID {}".format(self._account_id))
+        print(f"Analyzing account ID {self._account_id}")
 
         # Get all regions enabled in the account
         ec2_client = self._boto_session.client("ec2", config=self._boto_config)
@@ -81,7 +76,7 @@ class AccountAnalyzer:
             botocore.exceptions.IncompleteReadError,
             botocore.exceptions.ReadTimeoutError,
         ):
-            msg = "Error for account ID {}: cannot read enabled regions ".format(self._account_id)
+            msg = f"Error for account ID {self._account_id}: cannot read enabled regions "
             msg += "(permission or connection issue), skipping account"
             self._result_collector.submit_error(msg)
             return
@@ -90,9 +85,8 @@ class AccountAnalyzer:
         include_regions_not_enabled = set(self._include_regions) - set(regions_enabled_in_account)
         if include_regions_not_enabled:
             self._result_collector.submit_error(
-                "Error for account ID {}: regions specified in --include-regions are not enabled in this account: {}".format(
-                    self._account_id, ", ".join(sorted(include_regions_not_enabled))
-                )
+                "Error for account ID {}: regions specified in --include-regions are not enabled in "
+                "this account: {}".format(self._account_id, ", ".join(sorted(include_regions_not_enabled)))
             )
 
         # Determine the actual target regions for this account (applying include and exclude arguments)
@@ -104,9 +98,7 @@ class AccountAnalyzer:
                 continue
             target_regions.append(region)
         if not target_regions:
-            self._result_collector.submit_error(
-                "Error for account ID {}: no regions to be targeted".format(self._account_id)
-            )
+            self._result_collector.submit_error(f"Error for account ID {self._account_id}: no regions to be targeted")
 
         # Iterate resources shared via RAM for each region and collect their RAM resource types. This allows to later
         # skip policy type implementations that use RAM, if there are anyhow no such resources in a certain region.
@@ -126,9 +118,7 @@ class AccountAnalyzer:
             self._boto_session, self._boto_config, self._result_collector, self._trusted_accounts
         )
         futures = {}
-        with InterruptibleThreadPoolExecutor(
-            max_workers=(os.cpu_count() or 1) * THREADS_PER_CPU_AVAILABLE
-        ) as executor:
+        with InterruptibleThreadPoolExecutor(max_workers=(os.cpu_count() or 1) * THREADS_PER_CPU_AVAILABLE) as executor:
             for policy_type in PolicyAnalyzer.get_supported_policy_types():
                 if policy_type in self._exclude_policy_types:
                     continue
@@ -165,7 +155,7 @@ class AccountAnalyzer:
             futures_completed = 0
             for future in concurrent.futures.as_completed(futures.keys()):
                 futures_completed += 1
-                print("{}%".format(int(futures_completed * 100 / len(futures))), end="\r")
+                print(f"{int(futures_completed * 100 / len(futures))}%", end="\r")
 
                 try:
                     future.result()

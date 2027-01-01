@@ -29,7 +29,6 @@ def analyze(account_id, region, boto_session, boto_config, policy_analysis_funct
     for entity_type in ENTITY_TYPES:
         for entities_page in entities_paginator.paginate(Catalog="AWSMarketplace", EntityType=entity_type):
             for entity in entities_page["EntitySummaryList"]:
-
                 # Fetch the entity policy
                 get_resource_policy_response = marketplace_client.get_resource_policy(ResourceArn=entity["EntityArn"])
                 policy = get_resource_policy_response["Policy"]
