@@ -36,10 +36,11 @@ class OrganizationAnalyzer:
         for action_required in actions_required_by_script:
             add_action = True
             for action_allowed in actions_allowed_by_aws_read_only:
-                if action_required.split(":")[0].lower() == action_allowed.split(":")[0].lower():
-                    if fnmatch.fnmatch(action_required, action_allowed):
-                        add_action = False
-                        break
+                if (action_required.split(":")[0].lower() == action_allowed.split(":")[0].lower()) and (
+                    fnmatch.fnmatch(action_required, action_allowed)
+                ):
+                    add_action = False
+                    break
             if add_action:
                 actions_for_inline_session_policy.append(action_required)
 

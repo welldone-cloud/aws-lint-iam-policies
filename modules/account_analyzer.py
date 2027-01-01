@@ -50,7 +50,7 @@ class AccountAnalyzer:
             for resource_page in resources_paginator.paginate(resourceOwner="SELF"):
                 for resource in resource_page["resources"]:
                     ram_resource_types_per_region[region].add(resource["type"])
-        except Exception as ex:
+        except Exception as ex:  # noqa: BLE001
             self._result_collector.submit_error(
                 f"Error for account ID {self._account_id}, region {region}: cannot communicate with AWS RAM "
                 f"service: {type(ex).__name__} ({ex!s})"
@@ -152,9 +152,7 @@ class AccountAnalyzer:
                     futures[future] = future_params
 
             # Show status and process any errors that occurred
-            futures_completed = 0
-            for future in concurrent.futures.as_completed(futures.keys()):
-                futures_completed += 1
+            for futures_completed, future in enumerate(concurrent.futures.as_completed(futures), start=1):
                 print(f"{int(futures_completed * 100 / len(futures))}%", end="\r")
 
                 try:
@@ -179,7 +177,7 @@ class AccountAnalyzer:
                             error_message.strip(),
                         )
                     )
-                except Exception as ex:
+                except Exception as ex:  # noqa: BLE001
                     # Log all remaining and unexpected errors and print stack trace details
                     msg = "Uncaught exception for account ID {}, region {}, policy type {}: {}. "
                     msg += "Please report this as an issue along with the stack trace information."

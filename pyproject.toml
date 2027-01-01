@@ -1,17 +1,15 @@
 [tool.ruff]
 line-length = 120
+target-version = "py311"
 
 [tool.ruff.lint]
-select = [
+extend-select = [
     "E",    # pycodestyle errors
     "F",    # Pyflakes
     "W",    # pycodestyle warnings
-    "I",    # isort (import sorting)
+    "I",    # isort
     "B",    # flake8-bugbear
+    "S",    # flake8-bandit
     "UP",   # pyupgrade
     "RUF",  # Ruff-specific rules
 ]
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"

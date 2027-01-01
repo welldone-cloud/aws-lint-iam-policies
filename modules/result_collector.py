@@ -36,9 +36,8 @@ class ResultCollector:
     @staticmethod
     def _escape_csv_formula_characters(value):
         formula_characters = ("=", "+", "-", "@")
-        if isinstance(value, str):
-            if value.lstrip().startswith(formula_characters):
-                return "'" + value
+        if isinstance(value, str) and value.lstrip().startswith(formula_characters):
+            return "'" + value
         return value
 
     @staticmethod
@@ -61,9 +60,9 @@ class ResultCollector:
         figure = plotly.express.treemap(data, path=path, values=values)
         figure.update_traces(root_color="lightgrey", hovertemplate="category=%{label}<br />count=%{value}")
         figure.update_layout(
-            margin=dict(t=25, l=30, r=70, b=10),
+            margin={"t": 25, "l": 30, "r": 70, "b": 10},
             showlegend=False,
-            font=dict(family=HTML_FONT_FAMILY),
+            font={"family": HTML_FONT_FAMILY},
         )
         return ResultCollector._get_div_element_for_plotly_figure(figure)
 
@@ -71,11 +70,11 @@ class ResultCollector:
     def _get_bar_chart_html(data, x_axis, y_axis):
         figure = plotly.express.bar(data, x=x_axis, y=y_axis, color=x_axis)
         figure.update_layout(
-            xaxis=dict(title=None, fixedrange=True),
-            yaxis=dict(title=dict(text=y_axis), fixedrange=True),
-            margin=dict(t=25, l=90, r=70, b=10),
+            xaxis={"title": None, "fixedrange": True},
+            yaxis={"title": {"text": y_axis}, "fixedrange": True},
+            margin={"t": 25, "l": 90, "r": 70, "b": 10},
             showlegend=False,
-            font=dict(family=HTML_FONT_FAMILY),
+            font={"family": HTML_FONT_FAMILY},
         )
         return ResultCollector._get_div_element_for_plotly_figure(figure)
 
@@ -84,9 +83,9 @@ class ResultCollector:
         figure = plotly.express.pie(data, names=names, values=values)
         figure.update_traces(textinfo="label+percent")
         figure.update_layout(
-            margin=dict(t=25, l=30, r=70, b=10),
+            margin={"t": 25, "l": 30, "r": 70, "b": 10},
             showlegend=False,
-            font=dict(family=HTML_FONT_FAMILY),
+            font={"family": HTML_FONT_FAMILY},
         )
         return ResultCollector._get_div_element_for_plotly_figure(figure)
 

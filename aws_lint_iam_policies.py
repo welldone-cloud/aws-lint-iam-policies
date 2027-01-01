@@ -163,7 +163,7 @@ if __name__ == "__main__":
                 installed_version = packaging.version.parse(importlib.metadata.version(requirement.name))
                 if installed_version not in expected_version_specifier:
                     raise ImportError()
-            except Exception:
+            except (ImportError, OSError, ValueError):
                 print(f"Unfulfilled requirement: {requirements_line}")
                 sys.exit(1)
 
@@ -375,7 +375,7 @@ if __name__ == "__main__":
                 accounts_paginator = organizations_client.get_paginator("list_accounts")
                 for accounts_page in accounts_paginator.paginate():
                     organizations_accounts.extend(account["Id"] for account in accounts_page["Accounts"])
-                args.trusted_accounts = set(args.trusted_accounts + organizations_accounts) - set(["SAMEORG"])
+                args.trusted_accounts = set(args.trusted_accounts + organizations_accounts) - {"SAMEORG"}
 
             result_collector = ResultCollector(
                 account_id,
